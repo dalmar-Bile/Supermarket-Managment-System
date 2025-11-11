@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gargaar Management System</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+     <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div class="login-form">
+            <h2><i class="fas fa-store"></i> Gargaar Management System</h2>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" placeholder="Enter username">
+                <div class="error-message" id="username-error">Username is required</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter password">
+                <button type="button" class="password-toggle" id="password-toggle">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <div class="error-message" id="password-error">Password is required</div>
+            </div>
+            <button id="login-btn" class="btn btn-block">
+                <span id="login-text">Login</span>
+                <span id="login-spinner" class="spinner" style="display: none;"></span>
+            </button>
+            <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+      
+            </p>
+        </div>
+    </div>
+    
+    <!-- Dashboard -->
+    <div id="dashboard-page" class="container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-store"></i> Gargaar </h3>
+                <p>Management System</p>
+                <button class="toggle-sidebar">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                <li><a href="#" data-tab="products"><i class="fas fa-boxes"></i> <span>Products</span></a></li>
+                <li><a href="#" data-tab="sales"><i class="fas fa-shopping-cart"></i> <span>Sales</span></a></li>
+                <li><a href="#" data-tab="debts"><i class="fas fa-file-invoice-dollar"></i> <span>Customer Debts</span></a></li>
+                <li><a href="#" data-tab="settings"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <span id="current-user">Welcome, Admin</span>
+                    <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon bg-primary">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="total-products">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-secondary">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="today-sales">$0</h3>
+                            <p>Today's Sales</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-warning">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="total-debts">$0</h3>
+                            <p>Total Debts</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-danger">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="total-sales">$0</h3>
+                            <p>Total Sales</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="table-header">
+                        <h2>Sales Summary</h2>
+                        <button id="download-sales-chart" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Download as PDF
+                        </button>
+                    </div>
+                    <div class="chart" id="sales-chart">
+                        <!-- Chart bars will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Tab -->
+            <div id="products" class="tab-content">
+                <div class="form-container">
+                    <h2>Add New Product</h2>
+                    <form id="product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-name">Product Name</label>
+                                <input type="text" id="product-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-price">Price ($)</label>
+                                <input type="number" id="product-price" class="form-control" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-quantity">Quantity</label>
+                                <input type="number" id="product-quantity" class="form-control" min="0" required>
+                            </div>
+                    
+                        </div>
+                        <button type="submit" class="btn">Add Product</button>
+                    </form>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Product List</h2>
+                        <button id="download-products" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Download as PDF
+                        </button>
+                    </div>
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Product rows will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Sales Tab -->
+            <div id="sales" class="tab-content">
+                <div class="form-container">
+                    <h2>Add New Sale</h2>
+                    <form id="sale-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sale-product">Product</label>
+                                <select id="sale-product" class="form-control" required>
+                                    <option value="">Select Product</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sale-quantity">Quantity</label>
+                                <input type="number" id="sale-quantity" class="form-control" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sale-date">Date</label>
+                                <input type="date" id="sale-date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Unit Price</label>
+                                <input type="text" id="sale-unit-price" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Total Amount</label>
+                                <input type="text" id="sale-total" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Record Sale</button>
+                    </form>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Sales History</h2>
+                        <button id="download-sales" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Download as PDF
+                        </button>
+                    </div>
+                    <table id="sales-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Sale rows will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Debts Tab -->
+            <div id="debts" class="tab-content">
+                <div class="tabs">
+                    <div class="tab active" data-debt-tab="all">All Debts</div>
+                    <div class="tab" data-debt-tab="unpaid">Unpaid</div>
+                    <div class="tab" data-debt-tab="paid">Paid</div>
+                </div>
+                
+                <div class="form-container">
+                    <h2>Add New Customer Debt</h2>
+                    <form id="debt-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customer-name">Customer Name</label>
+                                <input type="text" id="customer-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-phone">Phone</label>
+                                <input type="text" id="customer-phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="debt-amount">Amount ($)</label>
+                                <input type="number" id="debt-amount" class="form-control" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="debt-date">Date</label>
+                                <input type="date" id="debt-date" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Add Debt</button>
+                    </form>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Customer Debts</h2>
+                        <button id="download-debts" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Download as PDF
+                        </button>
+                    </div>
+                    <table id="debts-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Debt rows will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="form-container">
+                    <h2>Change Credentials</h2>
+                    <form id="settings-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-username">New Username</label>
+                                <input type="text" id="new-username" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+<!-- ✅ jsPDF Core Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- ✅ jsPDF AutoTable Plugin -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<!-- ✅ Your main JS file -->
+<script src="js/Main.js"></script>
+
+</body>
+
+</html>
